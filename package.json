@@ -1,0 +1,39 @@
+{
+  "name": "vscode-security-autofix-extension",
+  "displayName": "Security Autofix",
+  "description": "AI-powered inline autofix for SQL Injection and other vulnerabilities.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "securityAutofix.scanFile",
+        "title": "Scan File for Vulnerabilities"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.4",
+    "vsce": "^2.15.0",
+    "vscode": "^1.1.37"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.23.0"
+  }
+}
